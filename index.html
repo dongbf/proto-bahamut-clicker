@@ -262,7 +262,7 @@ const autoStats=()=>{
 };
 const yakGain=lv=>Math.floor(20*2.2**(lv-1));
 const SHOP=[
-  {k:'base',n:'攻撃力',ic:IMG.sword,cost:()=>20*600**S.base,lv:()=>'Lv.'+S.base,next:()=>`1ヒット ${fmt(baseClick())} → ${fmt(10**(S.base+1))}`,buy:()=>{S.base++;return'攻撃力を強化 → '+fmt(baseClick())}},
+  {k:'base',n:'攻撃力',ic:IMG.sword,cost:()=>20*150**S.base,lv:()=>'Lv.'+S.base,next:()=>`1ヒット ${fmt(baseClick())} → ${fmt(10**(S.base+1))}`,buy:()=>{S.base++;return'攻撃力を強化 → '+fmt(baseClick())}},
   {k:'split',n:'乱撃',ic:IMG.ranged,cost:()=>80*2.6**S.split,lv:()=>'Lv.'+S.split,next:()=>`${S.split+1}ヒット → ${S.split+2}ヒット`,buy:()=>{S.split++;return'乱撃を強化 → '+(S.split+1)+'ヒット'}},
   {k:'yak',n:'約定',ic:IMG.yakujo,cost:()=>200*5**S.yak,lv:()=>'Lv.'+S.yak,next:()=>`1ヒットに +${fmt(S.yakAdd)} → +${fmt(S.yakAdd+yakGain(S.yak+1))}`,buy:()=>{S.yak++;const g=yakGain(S.yak);S.yakAdd+=g;return`約定を結んだ（+${fmt(g)}）→ 1ヒットに +${fmt(S.yakAdd)}`}},
   {k:'semi',n:'オート',ic:IMG.auto,cost:()=>20*1.7**S.semi,lv:()=>'Lv.'+S.semi,next:()=>`毎秒 ${+semiHps(S.semi).toFixed(2)} → ${+semiHps(S.semi+1).toFixed(2)}回 殴る\n（攻撃力分）`,buy:()=>{S.semi++;return'オートを強化 → Lv.'+S.semi}},
