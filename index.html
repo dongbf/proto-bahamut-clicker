@@ -253,7 +253,7 @@ const clickTotal=()=>perHit()*effSplit();
    フルオート: base + 約定 with all 乱撃 hits, like a full click, but slower: every 2 s at Lv.1, the interval shrinking as 2 / (1 + 0.25 x (Lv-1)).
    Each hit is dealt on its own, so each can finish a boss and the kill speed does not depend on the screen's frame rate */
 const semiHps=lv=>lv?1+(lv-1)*.25:0,fullIv=lv=>2/(1+(lv-1)*.25);
-const ivTxt=v=>(v>=1?v.toFixed(1):v.toFixed(2))+'秒';
+const fullHps=lv=>lv?1/fullIv(lv):0;
 const autoStats=()=>{
   const m=pawMult()*hihiMult();
   const s=S.semi?{hps:semiHps(S.semi),hit:baseClick()*m}:{hps:0,hit:0};s.dps=s.hps*s.hit;
@@ -266,7 +266,7 @@ const SHOP=[
   {k:'split',n:'乱撃',ic:IMG.ranged,cost:()=>80*2.6**S.split,lv:()=>'Lv.'+S.split,next:()=>`${S.split+1}ヒット → ${S.split+2}ヒット`,buy:()=>{S.split++;return'乱撃を強化 → '+(S.split+1)+'ヒット'}},
   {k:'yak',n:'約定',ic:IMG.yakujo,cost:()=>200*5**S.yak,lv:()=>'Lv.'+S.yak,next:()=>`1ヒットに +${fmt(S.yakAdd)} → +${fmt(S.yakAdd+yakGain(S.yak+1))}`,buy:()=>{S.yak++;const g=yakGain(S.yak);S.yakAdd+=g;return`約定を結んだ（+${fmt(g)}）→ 1ヒットに +${fmt(S.yakAdd)}`}},
   {k:'semi',n:'オート',ic:IMG.auto,cost:()=>20*1.7**S.semi,lv:()=>'Lv.'+S.semi,next:()=>`毎秒 ${+semiHps(S.semi).toFixed(2)} → ${+semiHps(S.semi+1).toFixed(2)}回 殴る\n（攻撃力分）`,buy:()=>{S.semi++;return'オートを強化 → Lv.'+S.semi}},
-  {k:'auto',n:'フルオート',ic:IMG.full,cost:()=>30*1.75**S.auto,lv:()=>'Lv.'+S.auto,next:()=>`${S.auto?ivTxt(fullIv(S.auto)):'なし'} → ${ivTxt(fullIv(S.auto+1))}ごとに殴る\n（約定・乱撃つき）`,buy:()=>{S.auto++;return'フルオートを強化 → Lv.'+S.auto}},
+  {k:'auto',n:'フルオート',ic:IMG.full,cost:()=>30*1.75**S.auto,lv:()=>'Lv.'+S.auto,next:()=>`毎秒 ${+fullHps(S.auto).toFixed(2)} → ${+fullHps(S.auto+1).toFixed(2)}回 殴る\n（約定・乱撃つき）`,buy:()=>{S.auto++;return'フルオートを強化 → Lv.'+S.auto}},
   {k:'paw',n:'猿の手',ic:IMG.paw,cost:()=>PAW,lv:()=>`所持 ${S.paw}/${PAWMAX}`,next:()=>pawOut()?`全ダメージ ×${fmt(pawMult(),1)}\n上限の${PAWMAX}個に達しました`:`全ダメージ ×${fmt(pawMult(),1)} → ×${fmt(pawMult()*1.1,1)}\n敵を撃破すると入荷`+(S.pawStock?`（在庫 ${fmt(S.pawStock)}）`:''),buy:()=>{S.paw++;S.pawStock--;return'猿の手を購入！ 全ダメージ ×'+fmt(pawMult(),1)}},
   {k:'fort',n:'サマーフォーチュン',ic:IMG.fortune,cost:()=>FORT,lv:()=>fmt(S.draws)+'枚',next:()=>'当たりが出たら\nヒヒイロカネプレゼント！',buy:()=>{draw();return''}}];
 const canBuy=it=>S.cur>=it.cost()&&(it.k!=='paw'||S.pawStock>0&&!pawOut());
